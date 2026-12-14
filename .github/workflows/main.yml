@@ -7,6 +7,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract project zip
+        shell: pwsh
+        run: |
+          Expand-Archive -Path AndroidForensic.zip -DestinationPath temp_extract -Force
+          Copy-Item -Recurse -Force temp_extract\AndroidForensic\* .
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
